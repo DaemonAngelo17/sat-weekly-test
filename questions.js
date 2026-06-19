@@ -12,12 +12,12 @@ const satQuestions = [
     question: "As used in the text, what does the word 'formidable' most nearly mean?",
     options: [
       "Inspiring dread or fear",
-      "Extremely difficult or challenging",
       "Highly prestigious or respected",
-      "Scientifically ground-breaking"
+      "Scientifically ground-breaking",
+      "Extremely difficult or challenging"
     ],
-    answer: 1,
-    explanation: "The passage notes that deep-sea organisms live in extreme depths with high pressure and zero light, making the collection of live specimens a 'formidable task.' In this context, 'formidable' describes a task that is exceptionally difficult or challenging due to these environmental barriers. Therefore, choice B is the correct answer."
+    answer: 3,
+    explanation: "The passage notes that deep-sea organisms live in extreme depths with high pressure and zero light, making the collection of live specimens a 'formidable task.' In this context, 'formidable' describes a task that is exceptionally difficult or challenging due to these environmental barriers. Therefore, choice D is the correct answer."
   },
   // 2. Math (Easy) - Algebra - Linear equations in one variable
   {
@@ -47,7 +47,7 @@ const satQuestions = [
     difficulty: "Easy",
     difficultyScore: 1,
     passage: "In 1920, the Nineteenth Amendment was ratified, granting American women the right to vote after decades of advocacy. _______, this milestone did not immediately guarantee voting rights for all women; systemic barriers such as poll taxes and literacy tests continued to disenfranchise women of color for decades to come.",
-    question: "Which transition most logically completes the choice?",
+    question: "Which transition most logically completes the text?",
     options: [
       "Consequently",
       "Furthermore",
@@ -69,12 +69,12 @@ const satQuestions = [
     question: "A technician charges a one-time service fee of $50$ dollars plus an hourly rate of $35$ dollars for repairs. Which of the following equations represents the total charge, $C$, in dollars, for a repair that takes $h$ hours?",
     options: [
       "$C = 50h + 35$",
-      "$C = 35h + 50$",
       "$C = 85h$",
-      "$C = (50 + 35)h$"
+      "$C = (50 + 35)h$",
+      "$C = 35h + 50$"
     ],
-    answer: 1,
-    explanation: "The total cost $C$ consists of a constant service fee ($50$) plus a variable component that depends on the number of hours ($35$ per hour, represented by $35h$). Combining these gives $C = 35h + 50$. Choice B is the correct representation."
+    answer: 3,
+    explanation: "The total cost $C$ consists of a constant service fee ($50$) plus a variable component that depends on the number of hours ($35$ per hour, represented by $35h$). Combining these gives $C = 35h + 50$. Choice D is the correct representation."
   },
   // 5. RW (Easy) - Standard English Conventions - Form, Structure, and Sense
   {
@@ -108,12 +108,12 @@ const satQuestions = [
     question: "The graph of the function $y = (x - 3)(x + 2)(x - 5)$ is plotted in the $xy$-plane (shown below). Which of the following represents all the $x$-intercepts of this graph?",
     options: [
       "$(-3, 0)$, $(2, 0)$, and $(-5, 0)$",
-      "$(3, 0)$, $(-2, 0)$, and $(5, 0)$",
       "$(3, 0)$, $(2, 0)$, and $(-5, 0)$",
+      "$(3, 0)$, $(-2, 0)$, and $(5, 0)$",
       "$(-3, 0)$, $(-2, 0)$, and $(-5, 0)$"
     ],
-    answer: 1,
-    explanation: "To find the $x$-intercepts of a function, set $y = 0$ and solve for $x$:\n$$0 = (x - 3)(x + 2)(x - 5)$$\nThis gives $x = 3$, $x = -2$, and $x = 5$.\nThe corresponding points in the $xy$-plane are $(3, 0)$, $(-2, 0)$, and $(5, 0)$. Choice B is correct."
+    answer: 2,
+    explanation: "To find the $x$-intercepts of a function, set $y = 0$ and solve for $x$:\n$$0 = (x - 3)(x + 2)(x - 5)$$\nThis gives $x = 3$, $x = -2$, and $x = 5$.\nThe corresponding points in the $xy$-plane are $(3, 0)$, $(-2, 0)$, and $(5, 0)$. Choice C is correct."
   },
   // 7. RW (Easy) - Information and Ideas - Central Ideas and Details
   {
@@ -127,12 +127,12 @@ const satQuestions = [
     question: "Which choice best states the main idea of the text?",
     options: [
       "Managed honeybee hives are becoming less effective due to environmental changes.",
-      "Wild insect species are essential contributors to crop pollination, rivaling or exceeding honeybees in efficiency.",
       "Agricultural yields depend entirely on the presence of wild hoverflies and bumblebees.",
-      "Farmers should transition away from managed honeybees to focus solely on attracting wild insects."
+      "Farmers should transition away from managed honeybees to focus solely on attracting wild insects.",
+      "Wild insect species are essential contributors to crop pollination, rivaling or exceeding honeybees in efficiency."
     ],
-    answer: 1,
-    explanation: "The passage notes that while honeybees have historically been seen as the primary pollinators, wild insect species play an equally critical, and sometimes superior, role. It cites evidence that diverse wild insect populations yield higher crop output than managed hives alone. Choice B accurately captures this central idea. Choices A and D make claims not supported by the text, and C is too extreme ('depend entirely')."
+    answer: 3,
+    explanation: "The passage notes that while honeybees have historically been seen as the primary pollinators, wild insect species play an equally critical, and sometimes superior, role. It cites evidence that diverse wild insect populations yield higher crop output than managed hives alone. Choice D accurately captures this central idea. Choices A and C make claims not supported by the text, and B is too extreme ('depend entirely')."
   },
   // 8. Math (Easy) - Problem Solving and Data Analysis - Percentages
   {
@@ -146,12 +146,12 @@ const satQuestions = [
     question: "A store originally priced a jacket at $80$ dollars. During a holiday sale, the price was reduced by $25\%$. A week later, the manager applied an additional $10\%$ discount to the sale price. What was the final price of the jacket?",
     options: [
       "$52$ dollars",
-      "$54$ dollars",
       "$56$ dollars",
+      "$54$ dollars",
       "$60$ dollars"
     ],
-    answer: 1,
-    explanation: "First, apply the $25\%$ discount to the original price of $80$ dollars:\n$$\\text{Discount} = 0.25 \\times 80 = 20$$\n$$\\text{Reduced price} = 80 - 20 = 60 \\text{ dollars}.$$\nNext, apply the $10\%$ discount to the sale price of $60$ dollars:\n$$\\text{Discount} = 0.10 \\times 60 = 6$$\n$$\\text{Final price} = 60 - 6 = 54 \\text{ dollars}.$$\nTherefore, the correct answer is choice B."
+    answer: 2,
+    explanation: "First, apply the $25\%$ discount to the original price of $80$ dollars:\n$$\\text{Discount} = 0.25 \\times 80 = 20$$\n$$\\text{Reduced price} = 80 - 20 = 60 \\text{ dollars}.$$\nNext, apply the $10\%$ discount to the sale price of $60$ dollars:\n$$\\text{Discount} = 0.10 \\times 60 = 6$$\n$$\\text{Final price} = 60 - 6 = 54 \\text{ dollars}.$$\nTherefore, the correct answer is choice C."
   },
   // 9. RW (Easy) - Expression of Ideas - Rhetorical Synthesis
   {
@@ -165,12 +165,12 @@ const satQuestions = [
     question: "The student wants to highlight Maya Angelou's achievement with her 1969 autobiography. Which choice most effectively uses information from the given notes to accomplish this goal?",
     options: [
       "Maya Angelou wrote the landmark autobiography 'I Know Why the Caged Bird Sings' in 1969, which tells the story of her childhood.",
-      "Recounting her early life, Maya Angelou's landmark 1969 autobiography, 'I Know Why the Caged Bird Sings', became the first non-fiction bestseller by an African American woman.",
       "As an American memoirist and poet, Maya Angelou focused her writing on themes of identity, racism, and literacy.",
-      "'I Know Why the Caged Bird Sings' is a famous non-fiction book that was published in 1969 by Maya Angelou."
+      "'I Know Why the Caged Bird Sings' is a famous non-fiction book that was published in 1969 by Maya Angelou.",
+      "Recounting her early life, Maya Angelou's landmark 1969 autobiography, 'I Know Why the Caged Bird Sings', became the first non-fiction bestseller by an African American woman."
     ],
-    answer: 1,
-    explanation: "To highlight her achievement with the autobiography, the sentence must combine the publication of 'I Know Why the Caged Bird Sings' with its status as the first non-fiction bestseller by an African American woman. Choice B does this effectively. The other choices describe the book or her career but miss the specific bestseller milestone achievement."
+    answer: 3,
+    explanation: "To highlight her achievement with the autobiography, the sentence must combine the publication of 'I Know Why the Caged Bird Sings' with its status as the first non-fiction bestseller by an African American woman. Choice D does this effectively. The other choices describe the book or her career but miss the specific bestseller milestone achievement."
   },
   // 10. Math (Easy) - Problem Solving and Data Analysis - Ratios, rates, proportional relationships, and units
   {
@@ -184,12 +184,12 @@ const satQuestions = [
     question: "A printing press can produce $120$ flyers every $3$ minutes. At this rate, how many flyers can the press produce in $15$ minutes?",
     options: [
       "450",
-      "600",
       "750",
-      "900"
+      "900",
+      "600"
     ],
-    answer: 1,
-    explanation: "Find the rate per minute: $120 \\text{ flyers} / 3 \\text{ minutes} = 40 \\text{ flyers per minute}$.\nIn $15$ minutes, the press can produce: $15 \\text{ minutes} \\times 40 \\text{ flyers/minute} = 600 \\text{ flyers}$.\nAlternatively, since $15$ is $5$ times $3$, the output is $5$ times $120$: $5 \\times 120 = 600$. Choice B is correct."
+    answer: 3,
+    explanation: "Find the rate per minute: $120 \\text{ flyers} / 3 \\text{ minutes} = 40 \\text{ flyers per minute}$.\nIn $15$ minutes, the press can produce: $15 \\text{ minutes} \\times 40 \\text{ flyers/minute} = 600 \\text{ flyers}$.\nAlternatively, since $15$ is $5$ times $3$, the output is $5$ times $120$: $5 \\times 120 = 600$. Choice D is correct."
   },
 
   // ==================== MEDIUM QUESTIONS (11-20) ====================
@@ -223,13 +223,13 @@ const satQuestions = [
     passage: "",
     question: "Consider the system of linear equations:\n$$\\begin{aligned} 3x - 2y &= 8 \\\\ ax + 4y &= -5 \\end{aligned}$$\nFor which value of the constant $a$ does the system have no solution?",
     options: [
-      "-6",
       "-3",
       "3",
-      "6"
+      "6",
+      "-6"
     ],
-    answer: 0,
-    explanation: "A system of two linear equations has no solution if the lines are parallel but not identical. This occurs when their slopes are equal but their y-intercepts are different.\nWrite both equations in slope-intercept form ($y = mx + b$):\n1) $3x - 2y = 8 \\Rightarrow 2y = 3x - 8 \\Rightarrow y = \\frac{3}{2}x - 4$. Slope is $\\frac{3}{2}$.\n2) $ax + 4y = -5 \\Rightarrow 4y = -ax - 5 \\Rightarrow y = -\\frac{a}{4}x - \\frac{5}{4}$. Slope is $-\\frac{a}{4}$.\nEquate the slopes:\n$$\\frac{3}{2} = -\\frac{a}{4}$$\nMultiply both sides by 4:\n$$6 = -a \\Rightarrow a = -6.$$\nFor $a = -6$, the slopes are equal ($\\frac{3}{2}$) and the y-intercepts are different ($-4$ and $-\\frac{5}{4}$), so the system has no solution. Choice A is correct."
+    answer: 3,
+    explanation: "A system of two linear equations has no solution if the lines are parallel but not identical. This occurs when their slopes are equal but their y-intercepts are different.\nWrite both equations in slope-intercept form ($y = mx + b$):\n1) $3x - 2y = 8 \\Rightarrow 2y = 3x - 8 \\Rightarrow y = \\frac{3}{2}x - 4$. Slope is $\\frac{3}{2}$.\n2) $ax + 4y = -5 \\Rightarrow 4y = -ax - 5 \\Rightarrow y = -\\frac{a}{4}x - \\frac{5}{4}$. Slope is $-\\frac{a}{4}$.\nEquate the slopes:\n$$\\frac{3}{2} = -\\frac{a}{4}$$\nMultiply both sides by 4:\n$$6 = -a \\Rightarrow a = -6.$$\nFor $a = -6$, the slopes are equal ($\\frac{3}{2}$) and the y-intercepts are different ($-4$ and $-\\frac{5}{4}$), so the system has no solution. Choice D is correct."
   },
   // 13. RW (Medium) - Standard English Conventions - Boundaries
   {
@@ -261,13 +261,13 @@ const satQuestions = [
     passage: "",
     question: "A company models its daily profit, $P(x)$, in dollars, using the quadratic equation:\n$$P(x) = -2(x - 15)^2 + 800$$\nwhere $x$ represents the number of product units sold. Which of the following is the best interpretation of the vertex of the graph of $y = P(x)$ in the $xy$-plane?",
     options: [
-      "The company achieves a maximum daily profit of $800 dollars when they sell 15 units.",
       "The company incurs a minimum operating cost of $15 dollars when they sell 800 units.",
       "The daily profit increases by $15 dollars for every 800 units sold.",
-      "The company breaks even when they sell exactly 15 units."
+      "The company breaks even when they sell exactly 15 units.",
+      "The company achieves a maximum daily profit of $800 dollars when they sell 15 units."
     ],
-    answer: 0,
-    explanation: "The quadratic profit equation $P(x) = -2(x - 15)^2 + 800$ is written in vertex form, $y = a(x - h)^2 + k$, where the vertex of the parabola is $(h, k) = (15, 800)$. Since the coefficient $a = -2$ is negative, the parabola opens downwards, which means the vertex is the absolute maximum point of the function. In this context, $x = 15$ represents the units sold, and $P(x) = 800$ represents the maximum profit in dollars. Hence, the vertex represents a maximum daily profit of $800 dollars achieved when 15 units are sold. Choice A is correct."
+    answer: 3,
+    explanation: "The quadratic profit equation $P(x) = -2(x - 15)^2 + 800$ is written in vertex form, $y = a(x - h)^2 + k$, where the vertex of the parabola is $(h, k) = (15, 800)$. Since the coefficient $a = -2$ is negative, the parabola opens downwards, which means the vertex is the absolute maximum point of the function. In this context, $x = 15$ represents the units sold, and $P(x) = 800$ represents the maximum profit in dollars. Hence, the vertex represents a maximum daily profit of $800 dollars achieved when 15 units are sold. Choice D is correct."
   },
   // 15. RW (Medium) - Information and Ideas - Command of Evidence (Textual)
   {
@@ -354,7 +354,7 @@ const satQuestions = [
     difficulty: "Medium",
     difficultyScore: 2,
     passage: "During the Devonian period, plants developed root systems that dramatically altered Earth's surface chemistry. These roots fractured bedrock and accelerated mineral weathering, which washed nutrients into prehistoric oceans. _______, massive algal blooms erupted, consuming dissolved oxygen and triggering a marine mass extinction that decimated ancient reef ecosystems.",
-    question: "Which transition most logically completes the choice?",
+    question: "Which transition most logically completes the text?",
     options: [
       "As a result",
       "In contrast",
