@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAT Weekly Diagnostic Test Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for clean premium icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- html2pdf.js library via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- KaTeX for beautiful math equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- HEADER BAR -->
+    <header>
+      <div class="logo-container">
+        <div class="logo-icon">SAT</div>
+        <div class="logo-text">
+          <h1>SAT Weekly Test</h1>
+          <p>Adaptive Difficulty Diagnostic Tool</p>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <!-- Countdown timer removed -->
+      </div>
+    </header>
+
+    <!-- 1. WELCOME SCREEN -->
+    <main class="screen active" id="welcome-screen">
+      <div class="welcome-card animated-item">
+        <h2>Unlock Your SAT Potential</h2>
+        <p class="subtitle">Take our 30-item weekly diagnostic test featuring mixed Reading & Writing and Math topics grouped in increasing difficulty levels.</p>
+        
+        <div class="instructions-grid">
+          <div class="instruction-item">
+            <div class="instruction-icon"><i class="fas fa-random"></i></div>
+            <div class="instruction-text">
+              <h4>Randomized Order</h4>
+              <p>Reading/Writing and Math questions are mixed to mimic real exam pressure.</p>
+            </div>
+          </div>
+          <div class="instruction-item">
+            <div class="instruction-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="instruction-text">
+              <h4>Escalating Difficulty</h4>
+              <p>Questions progress systematically from Easy to Medium and Hard tiers.</p>
+            </div>
+          </div>
+          <div class="instruction-item">
+            <div class="instruction-icon"><i class="fas fa-stopwatch"></i></div>
+            <div class="instruction-text">
+              <h4>Pacing Analytics</h4>
+              <p>Per-question tracking rates your answering speed against real SAT pacing metrics.</p>
+            </div>
+          </div>
+          <div class="instruction-item">
+            <div class="instruction-icon"><i class="fas fa-file-pdf"></i></div>
+            <div class="instruction-text">
+              <h4>Diagnostic Reports</h4>
+              <p>Receive detailed skill analysis and download your PDF improvement checklist.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="student-name-input">Student Name</label>
+          <input type="text" id="student-name-input" placeholder="Enter your full name" autocomplete="off">
+        </div>
+
+        <button class="btn" id="start-btn">
+          Start Diagnostic Test <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </main>
+
+    <!-- 2. TEST INTERFACE SCREEN -->
+    <main class="screen" id="test-screen">
+      <div class="test-layout">
+        
+        <!-- Question Panel -->
+        <div class="test-main">
+          
+          <div class="question-header">
+            <h3 id="question-number-display">Question 1 of 30</h3>
+            
+            <div class="question-timers">
+              <div class="timer-pill" id="question-timer-pill">
+                <i class="far fa-clock"></i> 00:00
+              </div>
+              <div class="pace-indicator pace-ahead" id="pace-indicator-badge">
+                Ahead of Pace
+              </div>
+            </div>
+          </div>
+
+          <div class="meta-badges">
+            <span class="badge badge-domain" id="badge-domain">Algebra</span>
+            <span class="badge badge-skill" id="badge-skill">Linear equations</span>
+            <span class="badge badge-difficulty difficulty-Easy" id="badge-difficulty">Easy</span>
+          </div>
+
+          <!-- Dynamic split screen or single view injection -->
+          <div id="question-body-container" class="question-body">
+            <!-- Dynamic JS injection here -->
+          </div>
+
+          <div class="test-navigation">
+            <div class="nav-buttons-left">
+              <button class="btn btn-secondary" id="prev-btn">
+                <i class="fas fa-chevron-left"></i> Previous
+              </button>
+              <button class="btn btn-secondary flag-button" id="flag-btn">
+                <i class="far fa-star"></i> Flag Question
+              </button>
+            </div>
+            
+            <button class="btn" id="next-btn">
+              Next <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="btn" id="submit-btn" style="display: none; background: linear-gradient(135deg, var(--secondary), #db2777);">
+              Submit Test <i class="fas fa-check-circle"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side Nav Sidebar -->
+        <div class="test-sidebar">
+          <div class="sidebar-card">
+            <h3>Test Progress</h3>
+            <div class="questions-grid" id="questions-grid-container">
+              <!-- Grid items 1-30 -->
+            </div>
+            
+            <div class="legend">
+              <div class="legend-item">
+                <div class="legend-color active"></div>
+                <span>Current Question</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color answered"></div>
+                <span>Answered</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color unanswered"></div>
+                <span>Unanswered</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color flagged"></div>
+                <span>Flagged (★)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- 3. RESULTS & ANALYSIS SCREEN -->
+    <main class="screen" id="result-screen">
+      <div class="result-container">
+        
+        <!-- Print Area Start -->
+        <div id="printable-report-area">
+          
+          <div class="result-header-card">
+            <h2>SAT Diagnostic Performance Summary</h2>
+            <p>Prepared for: <strong class="student-name-placeholder" style="color: var(--primary-hover);">Student</strong> | Date: <strong id="date-display">June 19, 2026</strong></p>
+            
+            <div class="result-scores">
+              <div class="score-box">
+                <div class="score-value" id="score-rw-value">800</div>
+                <div class="score-label">Reading & Writing</div>
+              </div>
+              
+              <div class="score-box total">
+                <div class="score-value" id="score-total-value">1600</div>
+                <div class="score-label">Composite Score</div>
+              </div>
+              
+              <div class="score-box">
+                <div class="score-value" id="score-math-value">800</div>
+                <div class="score-label">Math</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick statistics grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon success"><i class="fas fa-check"></i></div>
+              <div class="stat-info">
+                <h4 id="accuracy-pct-display">100%</h4>
+                <p>Accuracy</p>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon primary"><i class="fas fa-bullseye"></i></div>
+              <div class="stat-info">
+                <h4 id="correct-count-display">30 / 30</h4>
+                <p>Correct Items</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon warning"><i class="fas fa-hourglass-half"></i></div>
+              <div class="stat-info">
+                <h4 id="time-spent-display">34m 12s</h4>
+                <p>Time Spent</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon danger"><i class="fas fa-gauge-high"></i></div>
+              <div class="stat-info">
+                <div style="font-size: 0.85rem; font-weight: 700;" id="pacing-rw-display">42s / q</div>
+                <div style="font-size: 0.85rem; font-weight: 700;" id="pacing-math-display">55s / q</div>
+                <p>Avg Pacing (RW/Math)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain Mastery and Recommendations side-by-side -->
+          <div class="analysis-columns pdf-page-break">
+            
+            <!-- Domain mastery progress lists -->
+            <div class="analysis-section">
+              <h3>Domain Accuracy Mastery</h3>
+              <div id="domain-mastery-list">
+                <!-- Domain rows injected via JS -->
+              </div>
+            </div>
+
+            <!-- Targeted Recommendations -->
+            <div class="analysis-section">
+              <h3>Targeted Improvement Plan</h3>
+              <div class="recommendations-list" id="recommendations-list-container">
+                <!-- Recommendation items injected via JS -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+        <!-- Print Area End -->
+
+        <!-- Action Row (PDF downloads & Retakes) - Hide on Print -->
+        <div class="action-row">
+          <button class="btn" id="download-pdf-btn">
+            <i class="fas fa-download"></i> Download Report PDF
+          </button>
+          <button class="btn btn-secondary" id="restart-btn">
+            <i class="fas fa-undo"></i> Retake Diagnostic
+          </button>
+        </div>
+
+        <!-- Question Review Panel - Hide on Print -->
+        <div class="analysis-section review-section">
+          <h3>Question-by-Question Review</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Click on any item to view details, including your selected answer, the correct response, and the step-by-step solution.
+          </p>
+          
+          <div class="review-grid" id="review-grid-container">
+            <!-- Questions 1-30 correctly or incorrectly answered grids -->
+          </div>
+
+          <!-- Review Detail display -->
+          <div class="review-detail-card">
+            <div class="review-detail-header">
+              <h4 id="review-title-display">Question 1 Review</h4>
+              <div id="review-meta-display" class="meta-badges">
+                <!-- Question tags injected here -->
+              </div>
+            </div>
+            
+            <div id="review-content-container">
+              <!-- Active review details injected here -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>&copy; 2026 SAT Prep. All rights reserved. Dynamic Diagnostic Test Platform.</p>
+    </footer>
+
+  </div>
+
+  <!-- LOAD DATA & STATE MANAGEMENT LOGIC -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
